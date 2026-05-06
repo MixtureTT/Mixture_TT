@@ -7,122 +7,44 @@
 
 <style>
 :root {
-  --bg:        #FFFFFF;
-  --surface:   #FAFAF9;
+  --bg: #FFFFFF;
+  --surface: #FAFAF9;
   --surface-2: #F4F4F2;
-  --ink:       #1A1A1A;
-  --ink-soft:  #333333;
-  --muted:     #6B6B6B;
-  --line:      #E5E5E3;
+  --ink: #1A1A1A;
+  --ink-soft: #333333;
+  --muted: #6B6B6B;
+  --line: #E5E5E3;
   --line-soft: #EFEFED;
-  --accent:    #1F4ED8;
-  --accent-tint:#EEF2FE;
-
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --accent: #1F4ED8;
+  --accent-tint: #EEF2FE;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 15px;
   line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
-
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-code { font-family: var(--mono); font-size: 0.9em; background: var(--surface-2); padding: 1px 5px; border-radius: 3px; }
-
-.wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
 .wrap-wide { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
 
-/* ===================== hero ===================== */
-
 header.hero {
-  padding: 64px 0 48px;
+  padding: 56px 0 36px;
   border-bottom: 1px solid var(--line);
   text-align: center;
 }
-h1.title {
-  font-size: clamp(28px, 4vw, 38px);
+.title {
+  font-size: 34px;
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  max-width: 28ch;
-  margin: 0 auto 18px;
+  margin-bottom: 12px;
 }
-.venue {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 14px;
-}
-.authors {
-  font-size: 15px;
-  color: var(--ink-soft);
-  margin-top: 18px;
-}
-.authors .aff {
-  display: block;
-  margin-top: 4px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.actions {
-  margin-top: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: 6px;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-.btn:hover {
-  background: var(--surface);
-  border-color: var(--muted);
-  text-decoration: none;
-}
+.venue { color: var(--muted); font-size: 13px; }
 
-/* ===================== sections ===================== */
-
-section { padding: 56px 0; border-bottom: 1px solid var(--line); }
-section.no-border { border-bottom: 0; }
-
-h2 {
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 20px;
-  letter-spacing: -0.005em;
-}
-
-.abstract p {
-  color: var(--ink-soft);
-  margin-bottom: 14px;
-  max-width: 72ch;
-}
-
-/* ===================== example selector ===================== */
+section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+h2 { font-size: 22px; margin-bottom: 22px; }
 
 .ex-radio { position: absolute; opacity: 0; pointer-events: none; }
 
@@ -141,40 +63,41 @@ h2 {
   color: var(--ink-soft);
   background: var(--surface);
   border: 1px solid var(--line);
-  transition: all 0.15s ease;
-  user-select: none;
 }
-.selector label:hover { border-color: var(--muted); color: var(--ink); }
 
 #ex1:checked ~ .selector label[for="ex1"],
 #ex2:checked ~ .selector label[for="ex2"],
-#ex3:checked ~ .selector label[for="ex3"] {
+#ex3:checked ~ .selector label[for="ex3"],
+#ex4:checked ~ .selector label[for="ex4"],
+#ex5:checked ~ .selector label[for="ex5"],
+#ex6:checked ~ .selector label[for="ex6"]
+{
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
 }
 
-.example { display: none; }
-#ex1:checked ~ .examples .ex-1,
-#ex2:checked ~ .examples .ex-2,
-#ex3:checked ~ .examples .ex-3 { display: block; }
 
-/* ===================== example card ===================== */
+.example { display: none; }
+#ex1:checked ~ .examples .ex-1 { display: block; }
+#ex2:checked ~ .examples .ex-2 { display: block; }
+#ex3:checked ~ .examples .ex-3 { display: block; }
+#ex4:checked ~ .examples .ex-4 { display: block; }
+#ex5:checked ~ .examples .ex-5 { display: block; }
+#ex6:checked ~ .examples .ex-6 { display: block; }
+
 
 .ex-meta {
   display: flex;
-  align-items: center;
   gap: 10px;
   margin-bottom: 24px;
   font-size: 14px;
-  color: var(--ink-soft);
 }
 .ex-meta .id {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--muted);
 }
-.ex-meta .arrow { color: var(--muted); }
 
 .io-row {
   display: grid;
@@ -188,24 +111,15 @@ h2 {
   border-radius: 6px;
   padding: 18px 20px;
 }
-.io-card .io-label {
+.io-label {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
   margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
-.io-card .io-label .role {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.io-card .io-label .name {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-}
+.role { font-size: 13px; font-weight: 600; }
+.name { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 
 .audio-row {
   display: grid;
@@ -214,52 +128,18 @@ h2 {
   gap: 12px;
   padding: 5px 0;
 }
-.audio-row.mix {
-  padding-bottom: 10px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid var(--line-soft);
-}
-.audio-row .lbl {
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-.audio-row.mix .lbl {
-  font-weight: 600;
-  color: var(--ink);
-}
 .audio-row audio {
   width: 100%;
   height: 32px;
 }
+.lbl { font-size: 13px; color: var(--ink-soft); }
 
-/* ----- output grid ----- */
-
-.out-block { margin-top: 8px; }
 .out-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
   margin-bottom: 14px;
 }
-.out-head h3 {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.out-head .legend {
-  font-size: 12px;
-  color: var(--muted);
-  display: flex;
-  gap: 14px;
-}
-.out-head .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.out-head .legend .sw {
-  display: inline-block;
-  width: 10px; height: 10px;
-  border-radius: 2px;
-}
-.out-head .legend .sw.ours { background: var(--accent); }
-.out-head .legend .sw.base { background: var(--muted); opacity: 0.5; }
+.out-head h3 { font-size: 16px; }
 
 .out-table {
   display: grid;
@@ -269,100 +149,57 @@ h2 {
   border-radius: 6px;
   overflow: hidden;
 }
-.out-table .hdr,
-.out-table .row-lbl,
-.out-table .cell {
-  padding: 12px 12px;
+.hdr, .row-lbl, .cell {
+  padding: 12px;
   border-bottom: 1px solid var(--line-soft);
   border-right: 1px solid var(--line-soft);
   display: flex;
   align-items: center;
 }
-.out-table .hdr {
+.hdr {
   background: var(--surface-2);
   font-size: 12px;
   font-weight: 600;
-  color: var(--ink);
   justify-content: center;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 8px;
 }
-.out-table .hdr .inst {
+.hdr .inst {
   font-size: 11px;
   font-weight: 400;
   color: var(--muted);
 }
-
-.out-table .row-lbl {
+.row-lbl {
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  padding-left: 16px;
   background: var(--surface-2);
-  gap: 2px;
 }
-.out-table .row-lbl .meth {
+.meth {
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--ink);
 }
-.out-table .row-lbl .sub {
+.sub {
   font-size: 11px;
   color: var(--muted);
 }
-
-.out-table .row-ours .row-lbl {
+.row-ours .row-lbl {
   background: var(--accent-tint);
   border-left: 3px solid var(--accent);
-  padding-left: 13px;
 }
-.out-table .row-ours .row-lbl .meth { color: var(--accent); }
-.out-table .row-ours .cell {
-  background: rgba(238, 242, 254, 0.4);
-}
-
-.out-table .cell {
-  padding: 8px 8px;
+.row-ours .meth { color: var(--accent); }
+.cell {
+  padding: 8px;
   justify-content: center;
 }
-.out-table .cell audio { width: 100%; max-width: 200px; height: 30px; }
-
-.out-table > *:nth-child(6n) { border-right: 0; }
-.out-table > *:nth-last-child(-n+6) { border-bottom: 0; }
-
-/* ===================== citation ===================== */
-
-.cite {
-  background: var(--surface-2);
-  color: var(--ink);
-  padding: 18px 20px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  overflow-x: auto;
-  max-width: 720px;
-}
-
-footer {
-  padding: 32px 0 48px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
+.cell audio {
+  width: 100%;
+  max-width: 200px;
+  height: 30px;
 }
 
 @media (max-width: 900px) {
-  .wrap, .wrap-wide { padding: 0 20px; }
-  header.hero { padding: 48px 0 36px; }
-  section { padding: 40px 0; }
-  .io-row { grid-template-columns: 1fr; gap: 16px; }
-  .out-table { grid-template-columns: 110px repeat(5, minmax(80px, 1fr)); font-size: 12px; overflow-x: auto; }
-  .out-table .row-lbl { padding-left: 12px; }
-  .out-table .cell audio { height: 28px; }
+  .io-row { grid-template-columns: 1fr; }
+  .out-table { grid-template-columns: 110px repeat(5, minmax(80px, 1fr)); }
 }
 </style>
 </head>
@@ -370,249 +207,897 @@ footer {
 <body>
 
 <input type="radio" name="ex" id="ex1" class="ex-radio" checked>
-<input type="radio" name="ex" id="ex2" class="ex-radio">
-<input type="radio" name="ex" id="ex3" class="ex-radio">
+<input type="radio" name="ex" id="ex2" class="ex-radio" >
+<input type="radio" name="ex" id="ex3" class="ex-radio" >
+<input type="radio" name="ex" id="ex4" class="ex-radio" >
+<input type="radio" name="ex" id="ex5" class="ex-radio" >
+<input type="radio" name="ex" id="ex6" class="ex-radio" >
 
-<!-- ============================ HERO ============================ -->
+
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap-wide">
     <div class="venue">ISMIR 2026 Submission · Audio Demo</div>
-
     <h1 class="title">Mixture-Level Timbre Transfer for Multi-Stem Music</h1>
-
-    <div class="authors">
-      Anonymous Authors
-      <span class="aff">Affiliation withheld during review</span>
-    </div>
-
-    <div class="actions">
-      <a class="btn" href="#">Paper (PDF)</a>
-      <a class="btn" href="#">Code</a>
-      <a class="btn" href="#">Dataset</a>
-      <a class="btn" href="#samples">↓ Listen</a>
-    </div>
   </div>
 </header>
 
-<!-- ============================ ABSTRACT ============================ -->
-<section>
-  <div class="wrap">
-    <h2>Abstract</h2>
-    <div class="abstract">
-      <p>
-Timbre transfer aims to modify the timbral identity of a musical recording while preserving its melody and rhythm. While single-instrument timbre transfer has made substantial progress, existing approaches to multi-instrument settings rely on separate-then-transfer pipelines that propagate source separation artifacts and produce incoherent synthesized timbres across stems. This paper proposes MixtureTT, to our knowledge, the first system for flexible per-stem timbre transfer directly from a polyphonic mixture. Given a mixture and one timbre reference per target instrument, MixtureTT jointly transfers all stems to a dedicated set of instruments in a single diffusion pass. Modeling the dependencies across the per-stem content and cross-stem harmonic, the proposed joint stem diffusion transformer eliminates cascaded separation error, reduces inference cost by a factor equal to the number of stems, and yields more coherent multi-stem outputs. Evaluations on the SATB choral dataset show that MixtureTT outperforms single-instrument baselines on both objective and subjective metrics, despite operating under a strictly harder input condition, demonstrating the necessity of dedicated multi-instrument timbre transfer over naive separate-then-transfer pipelines. Furthermore, our joint setting consistently exceeds an equivalent single-stem ablation, confirming that cross-stem modeling is essential for mixture-level timbre transfer.
-      </p>
-      <p>
-
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ AUDIO SAMPLES ============================ -->
 <section id="samples">
   <div class="wrap-wide">
-
     <h2>Audio Samples</h2>
 
     <div class="selector">
-      <label for="ex1">01 — Woodwind → Brass</label>
-      <label for="ex2">02 — Example Two</label>
-      <label for="ex3">03 — Example Three</label>
+      <label for="ex1">01 — Brass → String</label>
+<label for="ex2">02 — Brass → Woodwind</label>
+<label for="ex3">03 — String → Brass</label>
+<label for="ex4">04 — String → Woodwind</label>
+<label for="ex5">05 — Woodwind → Brass</label>
+<label for="ex6">06 — Woodwind → String</label>
+
     </div>
 
     <div class="examples">
-
-      <!-- ============ EXAMPLE 1 ============ -->
-      <div class="example ex-1">
-
-        <div class="ex-meta">
-          <span class="id">Example 01</span>
-          <span>Woodwind Quartet</span>
-          <span class="arrow">→</span>
-          <span>Brass Quartet</span>
-        </div>
-
-        <div class="io-row">
-
-          <div class="io-card">
-            <div class="io-label">
-              <span class="role">Source mixture (input)</span>
-              <span class="name">woodwind_track228384</span>
-            </div>
-
-            <div class="audio-row mix">
-              <span class="lbl">Mixture</span>
-              <audio controls preload="none" src="showing/woodwind_track228384/mix.wav"></audio>
-            </div>
-
-            <div class="audio-row">
-              <span class="lbl">Flute</span>
-              <audio controls preload="none" src="showing/woodwind_track228384/1_flute.wav"></audio>
-            </div>
-            <div class="audio-row">
-              <span class="lbl">Oboe</span>
-              <audio controls preload="none" src="showing/woodwind_track228384/2_oboe.wav"></audio>
-            </div>
-            <div class="audio-row">
-              <span class="lbl">Clarinet</span>
-              <audio controls preload="none" src="showing/woodwind_track228384/3_clarinet.wav"></audio>
-            </div>
-            <div class="audio-row">
-              <span class="lbl">Bassoon</span>
-              <audio controls preload="none" src="showing/woodwind_track228384/4_bassoon.wav"></audio>
-            </div>
-          </div>
-
-          <div class="io-card">
-            <div class="io-label">
-              <span class="role">Timbre references</span>
-              <span class="name">brass_track222170</span>
-            </div>
-
-            <div class="audio-row mix">
-              <span class="lbl">Mixture</span>
-              <audio controls preload="none" src="showing/brass_track222170/mix.wav"></audio>
-            </div>
-
-            <div class="audio-row">
-              <span class="lbl">Trumpet</span>
-              <audio controls preload="none" src="showing/brass_track222170/1_trumpet.wav"></audio>
-            </div>
-            <div class="audio-row">
-              <span class="lbl">Horn</span>
-              <audio controls preload="none" src="showing/brass_track222170/2_horn.wav"></audio>
-            </div>
-            <div class="audio-row">
-              <span class="lbl">Trombone</span>
-              <audio controls preload="none" src="showing/brass_track222170/3_trombone.wav"></audio>
-            </div>
-            <div class="audio-row">
-              <span class="lbl">Tuba</span>
-              <audio controls preload="none" src="showing/brass_track222170/4_tuba.wav"></audio>
-            </div>
-          </div>
-
-        </div><!-- /io-row -->
-
-
-        <div class="out-block">
-
-          <div class="out-head">
-            <h3>Converted outputs</h3>
-            <div class="legend">
-              <span><span class="sw ours"></span> Ours</span>
-              <span><span class="sw base"></span> Baselines</span>
-            </div>
-          </div>
-
-          <div class="out-table">
-
-            <div class="hdr">Method</div>
-            <div class="hdr">S1<span class="inst">Trumpet</span></div>
-            <div class="hdr">S2<span class="inst">Horn</span></div>
-            <div class="hdr">S3<span class="inst">Trombone</span></div>
-            <div class="hdr">S4<span class="inst">Tuba</span></div>
-            <div class="hdr">Remix</div>
-
-            <div class="row-ours" style="display:contents">
-              <div class="row-lbl">
-                <span class="meth">new-joint</span>
-                <span class="sub">ours · joint training</span>
-              </div>
-              <div class="cell"><audio controls preload="none" src="showing/wood-brass/new-joint/stem_0.wav"></audio></div>
-              <div class="cell"><audio controls preload="none" src="showing/wood-brass/new-joint/stem_1.wav"></audio></div>
-              <div class="cell"><audio controls preload="none" src="showing/wood-brass/new-joint/stem_2.wav"></audio></div>
-              <div class="cell"><audio controls preload="none" src="showing/wood-brass/new-joint/stem_3.wav"></audio></div>
-              <div class="cell"><audio controls preload="none" src="showing/wood-brass/new-joint/mixture.wav"></audio></div>
-            </div>
-
-            <div class="row-ours" style="display:contents">
-              <div class="row-lbl">
-                <span class="meth">new-single</span>
-                <span class="sub">ours · single-stem variant</span>
-              </div>
-              <div class="cell"><audio controls preload="none" src="showing/wood-brass/new-single/stem_0.wav"></audio></div>
-              <div class="cell"><audio controls preload="none" src="showing/wood-brass/new-single/stem_1.wav"></audio></div>
-              <div class="cell"><audio controls preload="none" src="showing/wood-brass/new-single/stem_2.wav"></audio></div>
-              <div class="cell"><audio controls preload="none" src="showing/wood-brass/new-single/stem_3.wav"></audio></div>
-              <div class="cell"><audio controls preload="none" src="showing/wood-brass/new-single/mixture.wav"></audio></div>
-            </div>
-
-            <div class="row-lbl">
-              <span class="meth">base-diff</span>
-              <span class="sub">baseline · diffusion</span>
-            </div>
-            <div class="cell"><audio controls preload="none" src="showing/wood-brass/base-diff/stem_0.wav"></audio></div>
-            <div class="cell"><audio controls preload="none" src="showing/wood-brass/base-diff/stem_1.wav"></audio></div>
-            <div class="cell"><audio controls preload="none" src="showing/wood-brass/base-diff/stem_2.wav"></audio></div>
-            <div class="cell"><audio controls preload="none" src="showing/wood-brass/base-diff/stem_3.wav"></audio></div>
-            <div class="cell"><audio controls preload="none" src="showing/wood-brass/base-diff/mixture.wav"></audio></div>
-
-            <div class="row-lbl">
-              <span class="meth">base-vae</span>
-              <span class="sub">baseline · VAE</span>
-            </div>
-            <div class="cell"><audio controls preload="none" src="showing/wood-brass/base-vae/stem_0.wav"></audio></div>
-            <div class="cell"><audio controls preload="none" src="showing/wood-brass/base-vae/stem_1.wav"></audio></div>
-            <div class="cell"><audio controls preload="none" src="showing/wood-brass/base-vae/stem_2.wav"></audio></div>
-            <div class="cell"><audio controls preload="none" src="showing/wood-brass/base-vae/stem_3.wav"></audio></div>
-            <div class="cell"><audio controls preload="none" src="showing/wood-brass/base-vae/mixture.wav"></audio></div>
-
-          </div>
-        </div>
-
-      </div><!-- /ex-1 -->
-
-
-      <div class="example ex-2">
-        <div class="ex-meta">
-          <span class="id">Example 02</span>
-          <span>Source label</span>
-          <span class="arrow">→</span>
-          <span>Target label</span>
-        </div>
-        <p style="color:var(--muted); padding: 20px; background: var(--surface); border: 1px dashed var(--line); border-radius: 6px;">
-          Duplicate the markup from Example 01 (the entire <code>.ex-1</code> block), change the wrapper class to <code>.ex-2</code>, and swap the audio file paths.
-        </p>
+      
+    <div class="example ex-1">
+      <div class="ex-meta">
+        <span class="id">Example 01</span>
+        <span>Brass</span>
+        <span class="arrow">→</span>
+        <span>String</span>
       </div>
 
-      <div class="example ex-3">
-        <div class="ex-meta">
-          <span class="id">Example 03</span>
-          <span>Source label</span>
-          <span class="arrow">→</span>
-          <span>Target label</span>
-        </div>
-        <p style="color:var(--muted); padding: 20px; background: var(--surface); border: 1px dashed var(--line); border-radius: 6px;">
-          Same: copy the Example 01 block, rename to <code>.ex-3</code>, swap paths.
-          For more than 3 examples, add another <code>&lt;input type="radio" id="ex4"&gt;</code> at the top, a <code>&lt;label&gt;</code> in the selector, and a corresponding <code>:checked ~</code> rule in the CSS.
-        </p>
+      <div class="io-row">
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Source mixture input</span>
+        <span class="name">input</span>
       </div>
-
+      
+    <div class="audio-row">
+      <span class="lbl">1_trumpet</span>
+      <audio controls preload="none" src="brass-string/input/1_trumpet.wav"></audio>
     </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_horn</span>
+      <audio controls preload="none" src="brass-string/input/2_horn.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_trombone</span>
+      <audio controls preload="none" src="brass-string/input/3_trombone.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_tuba</span>
+      <audio controls preload="none" src="brass-string/input/4_tuba.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="brass-string/input/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Timbre reference</span>
+        <span class="name">ref</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_violin</span>
+      <audio controls preload="none" src="brass-string/ref/1_violin.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_violin</span>
+      <audio controls preload="none" src="brass-string/ref/2_violin.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_viola</span>
+      <audio controls preload="none" src="brass-string/ref/3_viola.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_cello</span>
+      <audio controls preload="none" src="brass-string/ref/4_cello.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="brass-string/ref/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+      </div>
 
+      <div class="out-block">
+        <div class="out-head">
+          <h3>Converted outputs</h3>
+        </div>
+        
+    <div class="out-table">
+      <div class="hdr">Method</div>
+      <div class="hdr">S1<span class="inst">Violin 1</span></div>
+      <div class="hdr">S2<span class="inst">Violin 2</span></div>
+      <div class="hdr">S3<span class="inst">Viola</span></div>
+      <div class="hdr">S4<span class="inst">Cello</span></div>
+      <div class="hdr">Remix</div>
+    
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">MixtureTT</span>
+            <span class="sub">ours · joint</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="brass-string/new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Single</span>
+            <span class="sub">ours · single</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="brass-string/new_single/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/new_single/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/new_single/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/new_single/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/new_single/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Diffusion</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="brass-string/baseline_diff_new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/baseline_diff_new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/baseline_diff_new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/baseline_diff_new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/baseline_diff_new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">VAE</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="brass-string/baseline_vae/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/baseline_vae/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/baseline_vae/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/baseline_vae/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-string/baseline_vae/mixture.wav"></audio></div>
+        </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="example ex-2">
+      <div class="ex-meta">
+        <span class="id">Example 02</span>
+        <span>Brass</span>
+        <span class="arrow">→</span>
+        <span>Woodwind</span>
+      </div>
+
+      <div class="io-row">
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Source mixture input</span>
+        <span class="name">input</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_trumpet</span>
+      <audio controls preload="none" src="brass-woodwind/input/1_trumpet.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_horn</span>
+      <audio controls preload="none" src="brass-woodwind/input/2_horn.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_trombone</span>
+      <audio controls preload="none" src="brass-woodwind/input/3_trombone.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_tuba</span>
+      <audio controls preload="none" src="brass-woodwind/input/4_tuba.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="brass-woodwind/input/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Timbre reference</span>
+        <span class="name">ref</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_flute</span>
+      <audio controls preload="none" src="brass-woodwind/ref/1_flute.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_oboe</span>
+      <audio controls preload="none" src="brass-woodwind/ref/2_oboe.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_clarinet</span>
+      <audio controls preload="none" src="brass-woodwind/ref/3_clarinet.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_bassoon</span>
+      <audio controls preload="none" src="brass-woodwind/ref/4_bassoon.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="brass-woodwind/ref/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+      </div>
+
+      <div class="out-block">
+        <div class="out-head">
+          <h3>Converted outputs</h3>
+        </div>
+        
+    <div class="out-table">
+      <div class="hdr">Method</div>
+      <div class="hdr">S1<span class="inst">Flute</span></div>
+      <div class="hdr">S2<span class="inst">Oboe</span></div>
+      <div class="hdr">S3<span class="inst">Clarinet</span></div>
+      <div class="hdr">S4<span class="inst">Bassoon</span></div>
+      <div class="hdr">Remix</div>
+    
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">MixtureTT</span>
+            <span class="sub">ours · joint</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Single</span>
+            <span class="sub">ours · single</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/new_single/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/new_single/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/new_single/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/new_single/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/new_single/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Diffusion</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/baseline_diff_new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/baseline_diff_new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/baseline_diff_new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/baseline_diff_new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/baseline_diff_new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">VAE</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/baseline_vae/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/baseline_vae/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/baseline_vae/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/baseline_vae/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="brass-woodwind/baseline_vae/mixture.wav"></audio></div>
+        </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="example ex-3">
+      <div class="ex-meta">
+        <span class="id">Example 03</span>
+        <span>String</span>
+        <span class="arrow">→</span>
+        <span>Brass</span>
+      </div>
+
+      <div class="io-row">
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Source mixture input</span>
+        <span class="name">input</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_violin</span>
+      <audio controls preload="none" src="string-brass/input/1_violin.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_violin</span>
+      <audio controls preload="none" src="string-brass/input/2_violin.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_viola</span>
+      <audio controls preload="none" src="string-brass/input/3_viola.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_cello</span>
+      <audio controls preload="none" src="string-brass/input/4_cello.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="string-brass/input/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Timbre reference</span>
+        <span class="name">ref</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_trumpet</span>
+      <audio controls preload="none" src="string-brass/ref/1_trumpet.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_horn</span>
+      <audio controls preload="none" src="string-brass/ref/2_horn.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_trombone</span>
+      <audio controls preload="none" src="string-brass/ref/3_trombone.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_tuba</span>
+      <audio controls preload="none" src="string-brass/ref/4_tuba.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="string-brass/ref/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+      </div>
+
+      <div class="out-block">
+        <div class="out-head">
+          <h3>Converted outputs</h3>
+        </div>
+        
+    <div class="out-table">
+      <div class="hdr">Method</div>
+      <div class="hdr">S1<span class="inst">Trumpet</span></div>
+      <div class="hdr">S2<span class="inst">Horn</span></div>
+      <div class="hdr">S3<span class="inst">Trombone</span></div>
+      <div class="hdr">S4<span class="inst">Tuba</span></div>
+      <div class="hdr">Remix</div>
+    
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">MixtureTT</span>
+            <span class="sub">ours · joint</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="string-brass/new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Single</span>
+            <span class="sub">ours · single</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="string-brass/new_single/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/new_single/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/new_single/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/new_single/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/new_single/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Diffusion</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="string-brass/baseline_diff_new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/baseline_diff_new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/baseline_diff_new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/baseline_diff_new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/baseline_diff_new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">VAE</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="string-brass/baseline_vae/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/baseline_vae/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/baseline_vae/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/baseline_vae/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-brass/baseline_vae/mixture.wav"></audio></div>
+        </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="example ex-4">
+      <div class="ex-meta">
+        <span class="id">Example 04</span>
+        <span>String</span>
+        <span class="arrow">→</span>
+        <span>Woodwind</span>
+      </div>
+
+      <div class="io-row">
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Source mixture input</span>
+        <span class="name">input</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_violin</span>
+      <audio controls preload="none" src="string-woodwind/input/1_violin.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_violin</span>
+      <audio controls preload="none" src="string-woodwind/input/2_violin.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_viola</span>
+      <audio controls preload="none" src="string-woodwind/input/3_viola.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_cello</span>
+      <audio controls preload="none" src="string-woodwind/input/4_cello.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="string-woodwind/input/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Timbre reference</span>
+        <span class="name">ref</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_flute</span>
+      <audio controls preload="none" src="string-woodwind/ref/1_flute.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_oboe</span>
+      <audio controls preload="none" src="string-woodwind/ref/2_oboe.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_clarinet</span>
+      <audio controls preload="none" src="string-woodwind/ref/3_clarinet.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_bassoon</span>
+      <audio controls preload="none" src="string-woodwind/ref/4_bassoon.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="string-woodwind/ref/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+      </div>
+
+      <div class="out-block">
+        <div class="out-head">
+          <h3>Converted outputs</h3>
+        </div>
+        
+    <div class="out-table">
+      <div class="hdr">Method</div>
+      <div class="hdr">S1<span class="inst">Flute</span></div>
+      <div class="hdr">S2<span class="inst">Oboe</span></div>
+      <div class="hdr">S3<span class="inst">Clarinet</span></div>
+      <div class="hdr">S4<span class="inst">Bassoon</span></div>
+      <div class="hdr">Remix</div>
+    
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">MixtureTT</span>
+            <span class="sub">ours · joint</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Single</span>
+            <span class="sub">ours · single</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/new_single/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/new_single/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/new_single/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/new_single/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/new_single/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Diffusion</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/baseline_diff_new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/baseline_diff_new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/baseline_diff_new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/baseline_diff_new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/baseline_diff_new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">VAE</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/baseline_vae/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/baseline_vae/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/baseline_vae/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/baseline_vae/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="string-woodwind/baseline_vae/mixture.wav"></audio></div>
+        </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="example ex-5">
+      <div class="ex-meta">
+        <span class="id">Example 05</span>
+        <span>Woodwind</span>
+        <span class="arrow">→</span>
+        <span>Brass</span>
+      </div>
+
+      <div class="io-row">
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Source mixture input</span>
+        <span class="name">input</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_flute</span>
+      <audio controls preload="none" src="woodwind-brass/input/1_flute.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_oboe</span>
+      <audio controls preload="none" src="woodwind-brass/input/2_oboe.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_clarinet</span>
+      <audio controls preload="none" src="woodwind-brass/input/3_clarinet.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_bassoon</span>
+      <audio controls preload="none" src="woodwind-brass/input/4_bassoon.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="woodwind-brass/input/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Timbre reference</span>
+        <span class="name">ref</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_trumpet</span>
+      <audio controls preload="none" src="woodwind-brass/ref/1_trumpet.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_horn</span>
+      <audio controls preload="none" src="woodwind-brass/ref/2_horn.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_trombone</span>
+      <audio controls preload="none" src="woodwind-brass/ref/3_trombone.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_tuba</span>
+      <audio controls preload="none" src="woodwind-brass/ref/4_tuba.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="woodwind-brass/ref/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+      </div>
+
+      <div class="out-block">
+        <div class="out-head">
+          <h3>Converted outputs</h3>
+        </div>
+        
+    <div class="out-table">
+      <div class="hdr">Method</div>
+      <div class="hdr">S1<span class="inst">Trumpet</span></div>
+      <div class="hdr">S2<span class="inst">Horn</span></div>
+      <div class="hdr">S3<span class="inst">Trombone</span></div>
+      <div class="hdr">S4<span class="inst">Tuba</span></div>
+      <div class="hdr">Remix</div>
+    
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">MixtureTT</span>
+            <span class="sub">ours · joint</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Single</span>
+            <span class="sub">ours · single</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/new_single/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/new_single/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/new_single/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/new_single/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/new_single/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Diffusion</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/baseline_diff_new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/baseline_diff_new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/baseline_diff_new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/baseline_diff_new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/baseline_diff_new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">VAE</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/baseline_vae/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/baseline_vae/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/baseline_vae/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/baseline_vae/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-brass/baseline_vae/mixture.wav"></audio></div>
+        </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="example ex-6">
+      <div class="ex-meta">
+        <span class="id">Example 06</span>
+        <span>Woodwind</span>
+        <span class="arrow">→</span>
+        <span>String</span>
+      </div>
+
+      <div class="io-row">
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Source mixture input</span>
+        <span class="name">input</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_flute</span>
+      <audio controls preload="none" src="woodwind-string/input/1_flute.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_oboe</span>
+      <audio controls preload="none" src="woodwind-string/input/2_oboe.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_clarinet</span>
+      <audio controls preload="none" src="woodwind-string/input/3_clarinet.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_bassoon</span>
+      <audio controls preload="none" src="woodwind-string/input/4_bassoon.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="woodwind-string/input/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+        
+    <div class="io-card">
+      <div class="io-label">
+        <span class="role">Timbre reference</span>
+        <span class="name">ref</span>
+      </div>
+      
+    <div class="audio-row">
+      <span class="lbl">1_violin</span>
+      <audio controls preload="none" src="woodwind-string/ref/1_violin.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">2_violin</span>
+      <audio controls preload="none" src="woodwind-string/ref/2_violin.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">3_viola</span>
+      <audio controls preload="none" src="woodwind-string/ref/3_viola.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">4_cello</span>
+      <audio controls preload="none" src="woodwind-string/ref/4_cello.wav"></audio>
+    </div>
+    
+    <div class="audio-row">
+      <span class="lbl">Mixture</span>
+      <audio controls preload="none" src="woodwind-string/ref/mix.wav"></audio>
+    </div>
+    
+    </div>
+    
+      </div>
+
+      <div class="out-block">
+        <div class="out-head">
+          <h3>Converted outputs</h3>
+        </div>
+        
+    <div class="out-table">
+      <div class="hdr">Method</div>
+      <div class="hdr">S1<span class="inst">Violin 1</span></div>
+      <div class="hdr">S2<span class="inst">Violin 2</span></div>
+      <div class="hdr">S3<span class="inst">Viola</span></div>
+      <div class="hdr">S4<span class="inst">Cello</span></div>
+      <div class="hdr">Remix</div>
+    
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">MixtureTT</span>
+            <span class="sub">ours · joint</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="row-ours" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Single</span>
+            <span class="sub">ours · single</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/new_single/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/new_single/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/new_single/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/new_single/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/new_single/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">Diffusion</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/baseline_diff_new/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/baseline_diff_new/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/baseline_diff_new/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/baseline_diff_new/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/baseline_diff_new/mixture.wav"></audio></div>
+        </div>
+        
+        <div class="" style="display:contents">
+          <div class="row-lbl">
+            <span class="meth">VAE</span>
+            <span class="sub">baseline</span>
+          </div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/baseline_vae/stem_0.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/baseline_vae/stem_1.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/baseline_vae/stem_2.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/baseline_vae/stem_3.wav"></audio></div>
+          <div class="cell"><audio controls preload="none" src="woodwind-string/baseline_vae/mixture.wav"></audio></div>
+        </div>
+        </div>
+      </div>
+    </div>
+    
+    </div>
   </div>
 </section>
-
-<!-- ============================ CITATION ============================ -->
-<section class="no-border">
-  <div class="wrap">
-    <h2>Citation</h2>
-    <pre class="cite">@inproceedings{anonymous2026mixture,
-  title     = {Mixture-Level Timbre Transfer for Multi-Stem Music},
-  author    = {Anonymous Authors},
-  booktitle = {Proc. ISMIR},
-  year      = {2026},
-}</pre>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    Demo page · Pure HTML/CSS
-  </div>
-</footer>
 
 </body>
 </html>
