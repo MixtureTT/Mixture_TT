@@ -1,0 +1,33 @@
+{
+  "idx": "001010",
+  "input_dir": "D:\\timbre_transfer\\evaluation\\eval_data\\string_track216039",
+  "ref_dir": "D:\\timbre_transfer\\evaluation\\eval_data\\brass_track222139",
+  "input_folder": "string_track216039",
+  "ref_folder": "brass_track222139",
+  "input_category": "string",
+  "ref_category": "brass",
+  "input_instruments": [
+    "violin",
+    "violin",
+    "viola",
+    "cello"
+  ],
+  "ref_instruments": [
+    "trumpet",
+    "horn",
+    "trombone",
+    "tuba"
+  ],
+  "input_stems": [
+    "1_violin.wav",
+    "2_violin.wav",
+    "3_viola.wav",
+    "4_cello.wav"
+  ],
+  "ref_stems": [
+    "1_trumpet.wav",
+    "2_horn.wav",
+    "3_trombone.wav",
+    "4_tuba.wav"
+  ]
+}

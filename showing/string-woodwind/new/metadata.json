@@ -1,0 +1,33 @@
+{
+  "idx": "001630",
+  "input_dir": "D:\\timbre_transfer\\evaluation\\eval_data\\string_track216531",
+  "ref_dir": "D:\\timbre_transfer\\evaluation\\eval_data\\woodwind_track228538",
+  "input_folder": "string_track216531",
+  "ref_folder": "woodwind_track228538",
+  "input_category": "string",
+  "ref_category": "woodwind",
+  "input_instruments": [
+    "violin",
+    "violin",
+    "viola",
+    "cello"
+  ],
+  "ref_instruments": [
+    "flute",
+    "oboe",
+    "clarinet",
+    "bassoon"
+  ],
+  "input_stems": [
+    "1_violin.wav",
+    "2_violin.wav",
+    "3_viola.wav",
+    "4_cello.wav"
+  ],
+  "ref_stems": [
+    "1_flute.wav",
+    "2_oboe.wav",
+    "3_clarinet.wav",
+    "4_bassoon.wav"
+  ]
+}

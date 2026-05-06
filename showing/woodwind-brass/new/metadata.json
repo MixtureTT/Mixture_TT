@@ -1,0 +1,33 @@
+{
+  "idx": "002083",
+  "input_dir": "D:\\timbre_transfer\\evaluation\\eval_data\\woodwind_track228384",
+  "ref_dir": "D:\\timbre_transfer\\evaluation\\eval_data\\brass_track222170",
+  "input_folder": "woodwind_track228384",
+  "ref_folder": "brass_track222170",
+  "input_category": "woodwind",
+  "ref_category": "brass",
+  "input_instruments": [
+    "flute",
+    "oboe",
+    "clarinet",
+    "bassoon"
+  ],
+  "ref_instruments": [
+    "trumpet",
+    "horn",
+    "trombone",
+    "tuba"
+  ],
+  "input_stems": [
+    "1_flute.wav",
+    "2_oboe.wav",
+    "3_clarinet.wav",
+    "4_bassoon.wav"
+  ],
+  "ref_stems": [
+    "1_trumpet.wav",
+    "2_horn.wav",
+    "3_trombone.wav",
+    "4_tuba.wav"
+  ]
+}
