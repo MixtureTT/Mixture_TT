@@ -122,6 +122,20 @@ h2 {
   max-width: 72ch;
 }
 
+.abstract-section h2 { text-align: center; }
+.abstract-section .abstract { max-width: 72ch; margin: 0 auto; }
+
+.abstract-figure {
+  max-width: 72ch;   /* 和 abstract 保持一致 */
+  margin: 28px auto 0;
+}
+
+.abstract-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* ===================== example selector ===================== */
 
 .ex-radio { position: absolute; opacity: 0; pointer-events: none; }
@@ -379,9 +393,9 @@ footer {
 <!-- ============================ HERO ============================ -->
 <header class="hero">
   <div class="wrap">
-    <div class="venue">Interspeech 2026 Submission · Audio Demo</div>
+    <div class="venue">ISMIR 2026 Submission · Audio Demo</div>
 
-    <h1 class="title">Mixture-Level Timbre Transfer for Multi-Stem Music</h1>
+    <h1 class="title">MixtureTT: Flexible Timbre Transfer from Polyphonic Mixtures via Joint Stem Diffusion</h1>
 
     <div class="authors">
       Anonymous Authors
@@ -398,15 +412,17 @@ footer {
 </header>
 
 <!-- ============================ ABSTRACT ============================ -->
-<section>
+<section class="abstract-section">
   <div class="wrap">
     <h2>Abstract</h2>
     <div class="abstract">
       <p>
-        [Timbre transfer aims to modify the timbral identity of a musical recording while preserving the original melody and rhythm. While single-instrument timbre transfer has made substantial progress, existing approaches to multi-instrument settings rely on separate-then-transfer pipelines that propagate source separation artifacts and produce incoherent synthesized timbres across stems. This paper proposes MixtureTT, to the best of our knowledge the first system for flexible per-stem timbre transfer directly from a polyphonic mixture. Given a mixture and a separate timbre reference for each target voice, MixtureTT jointly transfers all stems to the specified instruments through a shared diffusion process. Modeling the dependencies across the per-stem content and cross-stem harmonic, the proposed joint stem diffusion transformer eliminates cascaded separation error, reduces inference cost by a factor equal to the number of stems, and yields more coherent multi-stem outputs. Despite operating under a strictly harder input condition, evaluations on the SATB choral dataset show that MixtureTT outperforms single-instrument baselines on both objective and subjective metrics demonstrating the necessity of dedicated multi-instrument timbre transfer over the naive separate-then-transfer pipelines. As a result, this work confirms that the cross-stem modeling is essential for mixture-level timbre transfer as the proposed joint setting consistently exceeds an equivalent single-stem ablation.]
+        Timbre transfer aims to modify the timbral identity of a musical recording while preserving the original melody and rhythm. While single-instrument timbre transfer has made substantial progress, existing approaches to multi-instrument settings rely on separate-then-transfer pipelines that propagate source separation artifacts and produce incoherent synthesized timbres across stems. This paper proposes MixtureTT, to the best of our knowledge the first system for flexible per-stem timbre transfer directly from a polyphonic mixture. Given a mixture and a separate timbre reference for each target voice, MixtureTT jointly transfers all stems to the specified instruments through a shared diffusion process. Modeling the dependencies across the per-stem content and cross-stem harmonic, the proposed joint stem diffusion transformer eliminates cascaded separation error, reduces inference cost by a factor equal to the number of stems, and yields more coherent multi-stem outputs. Despite operating under a strictly harder input condition, evaluations on the SATB choral dataset show that MixtureTT outperforms single-instrument baselines on both objective and subjective metrics demonstrating the necessity of dedicated multi-instrument timbre transfer over the naive separate-then-transfer pipelines. As a result, this work confirms that the cross-stem modeling is essential for mixture-level timbre transfer as the proposed joint setting consistently exceeds an equivalent single-stem ablation.
       </p>
-      <p>
-      </p>
+
+      <figure class="abstract-figure">
+        <img src="showing/overview.png" alt="MixtureTT overview">
+      </figure>
     </div>
   </div>
 </section>
