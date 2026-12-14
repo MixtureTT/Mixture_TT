@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mixture-Level Timbre Transfer — Demo</title>
+<title>MixtureTT | AAAI 2027 Audio Demo</title>
 
 <style>
 :root {
@@ -393,19 +393,16 @@ footer {
 <!-- ============================ HERO ============================ -->
 <header class="hero">
   <div class="wrap">
-    <div class="venue">ISMIR 2026 Submission · Audio Demo</div>
+    <div class="venue">AAAI 2027 · Audio Demo</div>
 
     <h1 class="title">MixtureTT: Flexible Timbre Transfer from Polyphonic Mixtures via Joint Stem Diffusion</h1>
 
     <div class="authors">
-      Anonymous Authors
-      <span class="aff">Affiliation withheld during review</span>
+      Leduo Chen<sup>1</sup>, Junchuan Zhao<sup>2</sup>, Shengchen Li<sup>3</sup>
+      <span class="aff"><sup>1</sup> University of California San Diego &nbsp; <sup>2</sup> National University of Singapore &nbsp; <sup>3</sup> Xi'an Jiaotong-Liverpool University</span>
     </div>
-
     <div class="actions">
-      <a class="btn" href="#">Paper (PDF)</a>
-      <a class="btn" href="#">Code</a>
-      <a class="btn" href="#">Dataset</a>
+      <a class="btn" href="showing/overview.pdf">Architecture (PDF)</a>
       <a class="btn" href="#samples">↓ Listen</a>
     </div>
   </div>
@@ -417,11 +414,10 @@ footer {
     <h2>Abstract</h2>
     <div class="abstract">
       <p>
-        Timbre transfer aims to modify the timbral identity of a musical recording while preserving the original melody and rhythm. While single-instrument timbre transfer has made substantial progress, existing approaches to multi-instrument settings rely on separate-then-transfer pipelines that propagate source separation artifacts and produce incoherent synthesized timbres across stems. This paper proposes MixtureTT, to the best of our knowledge the first system for flexible per-stem timbre transfer directly from a polyphonic mixture. Given a mixture and a separate timbre reference for each target voice, MixtureTT jointly transfers all stems to the specified instruments through a shared diffusion process. Modeling the dependencies across the per-stem content and cross-stem harmonic, the proposed joint stem diffusion transformer eliminates cascaded separation error, reduces inference cost by a factor equal to the number of stems, and yields more coherent multi-stem outputs. Despite operating under a strictly harder input condition, evaluations on the SATB choral dataset show that MixtureTT outperforms single-instrument baselines on both objective and subjective metrics demonstrating the necessity of dedicated multi-instrument timbre transfer over the naive separate-then-transfer pipelines. As a result, this work confirms that the cross-stem modeling is essential for mixture-level timbre transfer as the proposed joint setting consistently exceeds an equivalent single-stem ablation.
-      </p>
+        Timbre transfer aims to modify the timbral identity of a musical recording while preserving its original melody and rhythm. While single-instrument timbre transfer has made substantial progress, existing approaches to multi-instrument settings commonly rely on separate-then-transfer pipelines that propagate source-separation artifacts and process the resulting stems independently. This paper proposes MixtureTT, to the best of our knowledge the first system for flexible per-stem timbre transfer directly from a polyphonic mixture. Given one timbre reference per voice, its Joint Stem Diffusion Transformer jointly generates all stems within a single joint diffusion process by modeling shared harmonic context before refining each voice under its own content and timbre conditions. This design avoids propagating waveform-level separation errors through a cascade and produces more coherent multi-stem outputs. Despite operating under a harder input condition, MixtureTT leads on objective metrics and subjective criteria, even against baselines given ground-truth stems. Its advantage extends to real recordings without fine-tuning. Our ablations show that effective mixture-level timbre transfer relies on modeling cross-stem dependencies during both content encoding and stem generation. During generation, coordination is most effective when the stems first share source-aware ensemble content and then specialize toward their individual target timbres.</p>
 
       <figure class="abstract-figure">
-        <img src="showing/overview.png" alt="MixtureTT overview">
+        <a href="showing/overview.pdf"><img src="showing/overview.png" alt="MixtureTT encodes a mixture, coordinates four voices through the Ensemble-Content Bus, and refines each voice with its own timbre reference."></a>
       </figure>
     </div>
   </div>
@@ -438,6 +434,7 @@ footer {
     <input type="radio" name="ex" id="ex6" class="ex-radio" >
 
     <h2>Audio Samples</h2>
+    <p style="text-align:center;max-width:72ch;margin:0 auto 24px">Six selected CocoChorales examples. Listen to the source and target references, then compare the remixes or individual voices. MixtureTT takes the source mixture as input. CTD and SS-VAE use Demucs-separated stems.</p>
 
     <div class="selector">
       <label for="ex1">01 — Brass → String</label>
@@ -549,8 +546,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-joint</span>
-                <span class="sub">ours · joint training</span>
+                <span class="meth">MixtureTT</span>
+                <span class="sub">Joint generation with ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/brass-string/new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/brass-string/new/stem_1.wav"></audio></div>
@@ -561,8 +558,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-single</span>
-                <span class="sub">ours · single-stem variant</span>
+                <span class="meth">Independent stems</span>
+                <span class="sub">Ablation without ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/brass-string/new_single/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/brass-string/new_single/stem_1.wav"></audio></div>
@@ -573,8 +570,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-diff</span>
-                <span class="sub">baseline · diffusion</span>
+                <span class="meth">CTD</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/brass-string/baseline_diff_new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/brass-string/baseline_diff_new/stem_1.wav"></audio></div>
@@ -585,8 +582,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-vae</span>
-                <span class="sub">baseline · VAE</span>
+                <span class="meth">SS-VAE</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/brass-string/baseline_vae/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/brass-string/baseline_vae/stem_1.wav"></audio></div>
@@ -700,8 +697,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-joint</span>
-                <span class="sub">ours · joint training</span>
+                <span class="meth">MixtureTT</span>
+                <span class="sub">Joint generation with ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/brass-woodwind/new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/brass-woodwind/new/stem_1.wav"></audio></div>
@@ -712,8 +709,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-single</span>
-                <span class="sub">ours · single-stem variant</span>
+                <span class="meth">Independent stems</span>
+                <span class="sub">Ablation without ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/brass-woodwind/new_single/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/brass-woodwind/new_single/stem_1.wav"></audio></div>
@@ -724,8 +721,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-diff</span>
-                <span class="sub">baseline · diffusion</span>
+                <span class="meth">CTD</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/brass-woodwind/baseline_diff_new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/brass-woodwind/baseline_diff_new/stem_1.wav"></audio></div>
@@ -736,8 +733,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-vae</span>
-                <span class="sub">baseline · VAE</span>
+                <span class="meth">SS-VAE</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/brass-woodwind/baseline_vae/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/brass-woodwind/baseline_vae/stem_1.wav"></audio></div>
@@ -851,8 +848,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-joint</span>
-                <span class="sub">ours · joint training</span>
+                <span class="meth">MixtureTT</span>
+                <span class="sub">Joint generation with ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/string-brass/new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/string-brass/new/stem_1.wav"></audio></div>
@@ -863,8 +860,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-single</span>
-                <span class="sub">ours · single-stem variant</span>
+                <span class="meth">Independent stems</span>
+                <span class="sub">Ablation without ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/string-brass/new_single/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/string-brass/new_single/stem_1.wav"></audio></div>
@@ -875,8 +872,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-diff</span>
-                <span class="sub">baseline · diffusion</span>
+                <span class="meth">CTD</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/string-brass/baseline_diff_new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/string-brass/baseline_diff_new/stem_1.wav"></audio></div>
@@ -887,8 +884,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-vae</span>
-                <span class="sub">baseline · VAE</span>
+                <span class="meth">SS-VAE</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/string-brass/baseline_vae/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/string-brass/baseline_vae/stem_1.wav"></audio></div>
@@ -1002,8 +999,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-joint</span>
-                <span class="sub">ours · joint training</span>
+                <span class="meth">MixtureTT</span>
+                <span class="sub">Joint generation with ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/string-woodwind/new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/string-woodwind/new/stem_1.wav"></audio></div>
@@ -1014,8 +1011,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-single</span>
-                <span class="sub">ours · single-stem variant</span>
+                <span class="meth">Independent stems</span>
+                <span class="sub">Ablation without ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/string-woodwind/new_single/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/string-woodwind/new_single/stem_1.wav"></audio></div>
@@ -1026,8 +1023,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-diff</span>
-                <span class="sub">baseline · diffusion</span>
+                <span class="meth">CTD</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/string-woodwind/baseline_diff_new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/string-woodwind/baseline_diff_new/stem_1.wav"></audio></div>
@@ -1038,8 +1035,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-vae</span>
-                <span class="sub">baseline · VAE</span>
+                <span class="meth">SS-VAE</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/string-woodwind/baseline_vae/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/string-woodwind/baseline_vae/stem_1.wav"></audio></div>
@@ -1153,8 +1150,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-joint</span>
-                <span class="sub">ours · joint training</span>
+                <span class="meth">MixtureTT</span>
+                <span class="sub">Joint generation with ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-brass/new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-brass/new/stem_1.wav"></audio></div>
@@ -1165,8 +1162,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-single</span>
-                <span class="sub">ours · single-stem variant</span>
+                <span class="meth">Independent stems</span>
+                <span class="sub">Ablation without ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-brass/new_single/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-brass/new_single/stem_1.wav"></audio></div>
@@ -1177,8 +1174,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-diff</span>
-                <span class="sub">baseline · diffusion</span>
+                <span class="meth">CTD</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-brass/baseline_diff_new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-brass/baseline_diff_new/stem_1.wav"></audio></div>
@@ -1189,8 +1186,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-vae</span>
-                <span class="sub">baseline · VAE</span>
+                <span class="meth">SS-VAE</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-brass/baseline_vae/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-brass/baseline_vae/stem_1.wav"></audio></div>
@@ -1304,8 +1301,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-joint</span>
-                <span class="sub">ours · joint training</span>
+                <span class="meth">MixtureTT</span>
+                <span class="sub">Joint generation with ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-string/new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-string/new/stem_1.wav"></audio></div>
@@ -1316,8 +1313,8 @@ footer {
 
             <div class="row-ours" style="display:contents">
               <div class="row-lbl">
-                <span class="meth">new-single</span>
-                <span class="sub">ours · single-stem variant</span>
+                <span class="meth">Independent stems</span>
+                <span class="sub">Ablation without ECB</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-string/new_single/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-string/new_single/stem_1.wav"></audio></div>
@@ -1328,8 +1325,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-diff</span>
-                <span class="sub">baseline · diffusion</span>
+                <span class="meth">CTD</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-string/baseline_diff_new/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-string/baseline_diff_new/stem_1.wav"></audio></div>
@@ -1340,8 +1337,8 @@ footer {
 
             <div style="display:contents">
               <div class="row-lbl">
-                <span class="meth">base-vae</span>
-                <span class="sub">baseline · VAE</span>
+                <span class="meth">SS-VAE</span>
+                <span class="sub">Separate then transfer</span>
               </div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-string/baseline_vae/stem_0.wav"></audio></div>
               <div class="cell"><audio controls preload="none" src="showing/woodwind-string/baseline_vae/stem_1.wav"></audio></div>
@@ -1360,24 +1357,16 @@ footer {
   </div>
 </section>
 
-<!--&lt;!&ndash; ============================ CITATION ============================ &ndash;&gt;-->
-<!--<section class="no-border">-->
-<!--  <div class="wrap">-->
-<!--    <h2>Citation</h2>-->
-<!--    <pre class="cite">@inproceedings{anonymous2026mixture,-->
-<!--  title     = {Mixture-Level Timbre Transfer for Multi-Stem Music},-->
-<!--  author    = {Anonymous Authors},-->
-<!--  booktitle = {Proc. Interspeech},-->
-<!--  year      = {2026},-->
-<!--}</pre>-->
-<!--  </div>-->
-<!--</section>-->
-
-<footer>
-  <div class="wrap">
-    Demo page · Pure HTML/CSS
-  </div>
-</footer>
-
+<footer><div class="wrap">MixtureTT · AAAI 2027</div></footer>
+<script>
+document.addEventListener("play", event => {
+  document.querySelectorAll("audio").forEach(player => {
+    if (player !== event.target) player.pause();
+  });
+}, true);
+document.querySelectorAll(".ex-radio").forEach(button => {
+  button.addEventListener("change", () => document.querySelectorAll("audio").forEach(player => player.pause()));
+});
+</script>
 </body>
 </html>
